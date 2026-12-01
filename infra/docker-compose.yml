@@ -6,7 +6,7 @@ name: mujinjigi
 services:
   postgres:
     image: postgres:18
-    container_name: mujinjigi-postgres
+    container_name: mujinjigi-db-postgres
     # ${이름:?안내문}: .env에 값이 없거나 비어 있으면 안내문을 띄우고 실행을 멈춤
     environment:
       POSTGRES_DB: ${DB_NAME:?.env에 DB_NAME을 채워주세요}
