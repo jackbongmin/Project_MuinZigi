@@ -1040,7 +1040,7 @@ curl.exe -i -X POST http://localhost:8080/api/videos/3/judgments
 ```
 기록 확인 (`<DB_USERNAME>`, `<DB_NAME>`은 `.env`의 값으로 바꿈):
 ```powershell
-docker exec -it mujinjigi-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select frame_id, attempt, status_code, elapsed_ms, left(request_body, 80) from jev_call_logs order by id desc limit 5;"
+docker exec -it mujinjigi-db-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select frame_id, attempt, status_code, elapsed_ms, left(request_body, 80) from jev_call_logs order by id desc limit 5;"
 ```
 - 16줄이 생기고 모두 `attempt=1`, `status_code=200`이면 됨. `request_body`에 `(생략: 204219 bytes)`처럼 이미지 대신 크기가 보여야 함
 
@@ -1056,7 +1056,7 @@ curl.exe -i -X POST http://localhost:8080/api/videos/4/judgments
 ```
 - `HTTP/1.1 502`가 오면 됨. 2초쯤 걸림 (0.5초 + 1초 대기)
 ```powershell
-docker exec -it mujinjigi-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select attempt, status_code, elapsed_ms, called_at, right(error, 30) from jev_call_logs order by id desc limit 3;"
+docker exec -it mujinjigi-db-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select attempt, status_code, elapsed_ms, called_at, right(error, 30) from jev_call_logs order by id desc limit 3;"
 ```
 - 3줄이 생기고 `status_code`는 비어 있고 `error`는 `Read timed out`이어야 함
 - `called_at` 간격을 보면 재시도 사이에 약 0.4~0.5초, 0.75~1초를 기다린 것을 확인할 수 있음 (지터 때문에 매번 조금 다름)

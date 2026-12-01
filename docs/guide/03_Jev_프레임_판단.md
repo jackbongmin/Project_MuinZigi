@@ -689,7 +689,7 @@ curl.exe -i -X POST http://localhost:8080/api/videos/3/judgments
 - 같은 POST를 한 번 더 부르면 처음보다 훨씬 빨리 같은 16개가 옴. Jev를 다시 부르지 않았다는 뜻임
 - DB에서 직접 보기 (선택):
 ```powershell
-docker exec -it mujinjigi-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select frame_id, answers->>'person' as person from frame_judgments order by frame_id;"
+docker exec -it mujinjigi-db-postgres psql -U <DB_USERNAME> -d <DB_NAME> -c "select frame_id, answers->>'person' as person from frame_judgments order by frame_id;"
 ```
   - `<DB_USERNAME>`, `<DB_NAME>`은 `.env`의 값으로 바꿈
 

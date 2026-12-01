@@ -526,7 +526,7 @@ curl.exe http://localhost:8080/api/videos/1
 
 DB에 저장된 내용 확인 (저장소 루트에서):
 ```powershell
-docker exec mujinjigi-postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select * from videos;"'
+docker exec mujinjigi-db-postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "select * from videos;"'
 ```
 
 서버 끄기: bootRun 터미널에서 `Ctrl + C`
